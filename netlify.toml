@@ -1,0 +1,20 @@
+# Netlify configuration file
+
+[build]
+  command = "npm run build" # No build command needed for static site
+  publish = "frontend" # Directory to deploy
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[headers]
+  [[headers.values]]
+    for = "/*"
+    [headers.values.access_control_allow_origin]
+      value = "*" # Replace with your backend URL in production
+    [headers.values.access_control_allow_methods]
+      value = "GET, POST, OPTIONS"
+    [headers.values.access_control_allow_headers]
+      value = "Content-Type"

@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: email-list-cleaner-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_APP=app.py
+    volumes:
+      - ./backend:/app
+    restart: unless-stopped
+    networks:
+      - email-list-cleaner-network
+
+networks:
+  email-list-cleaner-network:
+    driver: bridge

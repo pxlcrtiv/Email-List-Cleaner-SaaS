@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email List Cleaner - Global Tool for Validating Email Lists</title>
+    <meta name="description" content="Email List Cleaner - Validate and clean your email lists globally with support for USD, NGN, EUR, GBP payments. Pay $15 USD or equivalent in your currency.">
+    <meta name="keywords" content="email validation, email list cleaner, paystack, global payments, email validator">
+    <meta name="author" content="Email List Cleaner Team">
+    <link rel="canonical" href="https://yourapp.com">
+    <link rel="alternate" hreflang="en-US" href="https://yourapp.com">
+    <link rel="alternate" hreflang="en-GB" href="https://yourapp.com/en-gb">
+    <link rel="alternate" hreflang="en-NG" href="https://yourapp.com/en-ng">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR-GA4-ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-YOUR-GA4-ID');
+    </script>
+    <!-- Schema.org markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Email List Cleaner",
+        "description": "Clean and validate your email lists with our global tool.",
+        "offers": {
+            "@type": "Offer",
+            "price": "15",
+            "priceCurrency": "USD"
+        },
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "availableOnDevice": "Web"
+    }
+    </script>
+</head>
+<body>
+    <!-- Progress Bar for Overall Flow -->
+    <div class="progress-bar-container">
+        <div class="progress-bar-fill"></div>
+    </div>
+    
+    <div class="container-fluid p-0">
+        <!-- Header -->
+        <header class="header bg-primary text-white py-3">
+            <div class="container">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-auto">
+                        <h1 class="header-title">Email List Cleaner</h1>
+                    </div>
+                    <div class="col-auto">
+                        <div class="d-flex align-items-center gap-3">
+                            <!-- Language Selector -->
+                            <select id="languageSelect" class="form-select form-select-sm bg-transparent text-white border-white">
+                                <option value="en" selected>English</option>
+                                <!-- Add more languages later -->
+                            </select>
+                            <!-- Currency Selector -->
+                            <select id="currencySelect" class="form-select form-select-sm bg-transparent text-white border-white">
+                                <option value="USD" selected>USD</option>
+                                <option value="NGN">NGN</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container py-5">
+                <!-- Hero Section -->
+                <section class="hero text-center mb-5">
+                    <h2 class="hero-title">Clean Your Email Lists Globally</h2>
+                    <p class="hero-subtitle">Validate emails, remove bounces, fix syntax errors, and get a clean list instantly</p>
+                    <div class="pricing-table mt-4">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h3>Base Price</h3>
+                                <div class="pricing-amount">
+                                    <span id="basePrice">$15</span>
+                                    <span class="pricing-unit">/ 10k emails</span>
+                                </div>
+                            </div>
+                            <div class="pricing-features">
+                                <div class="feature">Syntax validation</div>
+                                <div class="feature">MX record checking</div>
+                                <div class="feature">Disposable email detection</div>
+                                <div class="feature">24h download access</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Upload Section -->
+                <section class="upload-section mb-5">
+                    <div class="card shadow-lg rounded-4">
+                        <div class="card-body p-5">
+                            <h3 class="card-title text-center mb-4">Upload Your CSV File</h3>
+                            <div id="uploadArea" class="upload-area border-2 border-dashed border-primary rounded-4 p-5 text-center">
+                                <div class="upload-icon">📁</div>
+                                <h4 class="upload-title">Drag & Drop Your CSV File</h4>
+                                <p class="upload-subtitle">or</p>
+                                <label for="fileInput" class="btn btn-primary btn-lg">
+                                    Choose File
+                                    <input type="file" id="fileInput" name="file" accept=".csv" style="display: none;">
+                                </label>
+                                <p class="upload-note mt-3 text-muted">Max file size: 100,000 rows | CSV must contain an 'email' column</p>
+                            </div>
+                            <div id="fileInfo" class="file-info mt-4 d-none">
+                                <div class="alert alert-success">
+                                    <h4>File Details:</h4>
+                                    <p>Filename: <span id="fileName"></span></p>
+                                    <p>Total Rows: <span id="fileRows"></span></p>
+                                    <p>Price: <span id="filePrice"></span></p>
+                                    <button id="proceedBtn" class="btn btn-primary">Proceed to Payment</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payment Section -->
+                <section id="paymentSection" class="payment-section mb-5 d-none">
+                    <div class="card shadow-lg rounded-4">
+                        <div class="card-body p-5">
+                            <h3 class="card-title text-center mb-4">Payment Details</h3>
+                            <div class="payment-summary bg-light p-4 rounded-3 mb-4">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>File:</strong> <span id="paymentFilename"></span></p>
+                                        <p><strong>Total Rows:</strong> <span id="paymentRows"></span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Price:</strong> <span id="paymentPrice"></span></p>
+                                        <p><strong>Currency:</strong> <span id="paymentCurrency"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <form id="paymentForm" class="payment-form">
+                                <div class="form-group mb-4">
+                                    <label for="emailInput" class="form-label">Your Email Address</label>
+                                    <input type="email" id="emailInput" name="email" class="form-control" required placeholder="Enter your email">
+                                </div>
+                                <div class="form-actions text-center">
+                                    <button type="button" id="payButton" class="btn btn-primary btn-lg btn-block">Pay with Paystack</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Status Section -->
+                <section id="statusSection" class="status-section mb-5 d-none">
+                    <div class="card shadow-lg rounded-4">
+                        <div class="card-body p-5">
+                            <h3 class="card-title text-center mb-4">Job Status</h3>
+                            <div class="job-status">
+                                <div class="status-item mb-3">
+                                    <strong>Job ID:</strong> <span id="jobId" class="text-primary"></span>
+                                </div>
+                                <div class="status-item mb-3">
+                                    <strong>Status:</strong> <span id="jobStatus" class="badge bg-info"></span>
+                                </div>
+                                <div class="status-item mb-4">
+                                    <strong>Progress:</strong> 
+                                    <div class="progress mt-2">
+                                        <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                            <span id="progressText">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="downloadSection" class="download-section d-none mt-4">
+                                    <div class="alert alert-success">
+                                        <h4>✅ Job Completed!</h4>
+                                        <p>Your email list has been cleaned successfully.</p>
+                                        <div class="stats grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                                            <div class="stat-item p-3 bg-white rounded-3 shadow-sm">
+                                                <div class="stat-label">Total Emails</div>
+                                                <div id="statTotal" class="stat-value"></div>
+                                            </div>
+                                            <div class="stat-item p-3 bg-white rounded-3 shadow-sm">
+                                                <div class="stat-label">Valid Emails</div>
+                                                <div id="statValid" class="stat-value text-success"></div>
+                                            </div>
+                                            <div class="stat-item p-3 bg-white rounded-3 shadow-sm">
+                                                <div class="stat-label">Invalid Emails</div>
+                                                <div id="statInvalid" class="stat-value text-danger"></div>
+                                            </div>
+                                            <div class="stat-item p-3 bg-white rounded-3 shadow-sm">
+                                                <div class="stat-label">Cleaned List</div>
+                                                <div id="statCleaned" class="stat-value text-primary"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-2 mt-3">
+    <a href="#" id="downloadLink" class="btn btn-primary">Download Cleaned CSV</a>
+    <button id="restartBtn" class="btn btn-secondary">Clean Another List</button>
+</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer bg-dark text-white py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; 2025 Email List Cleaner. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <ul class="list-inline">
+                            <li class="list-inline-item"><a href="#" class="text-white">Privacy Policy</a></li>
+                            <li class="list-inline-item"><a href="#" class="text-white">Terms of Service</a></li>
+                            <li class="list-inline-item"><a href="#" class="text-white">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Paystack Inline JS -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <!-- Mock API for testing -->
+    <script src="test-mock.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
